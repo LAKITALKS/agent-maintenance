@@ -278,4 +278,6 @@ The test suite has 141 tests. It ran on Python 3.11 and 3.12 in GitHub Actions, 
 
 Designed and built by **Lazaros Varvatis** ([@LAKITALKS](https://github.com/LAKITALKS)).
 
+Developed with AI-assisted implementation and review under the author's direction.
+
 Released under the [MIT License](LICENSE). © 2026 Lazaros Varvatis
