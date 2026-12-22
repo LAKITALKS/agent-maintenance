@@ -19,14 +19,9 @@ Its companion project, [skill-refine](https://github.com/LAKITALKS/skill-refine)
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A["Skill library<br/>flat .md files and<br/>SKILL.md folders"] --> B["Compare<br/>text embeddings"]
-    B --> C["Group<br/>overlapping skills"]
-    C --> D["Merge<br/>Claude, Ollama or<br/>rule-based"]
-    D --> E["One skill<br/>per group"]
-    D --> F["Originals in<br/>.archive/YYYY-MM-DD/"]
-```
+<p align="center">
+  <img src="docs/assets/how-it-works.svg" alt="Workflow: a skill library is compared, grouped and merged. The result is one skill per group, and the originals go to a dated archive." width="100%">
+</p>
 
 | Command | What it does |
 |---|---|

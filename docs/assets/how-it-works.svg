@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+  <title id="t">How agent-maintenance works</title>
+  <desc id="d">Skill library, compare with text embeddings, group overlapping skills, merge with Claude, Ollama or rules. Result: one skill per group, and the originals in a dated archive.</desc>
+  <rect width="1200" height="300" rx="18" fill="#161821"/>
+  <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="36" y="102" width="196" height="96" rx="10" fill="#232838" stroke="#3d4459" stroke-width="1.5"/><text x="134.0" y="145" font-size="26" font-weight="600" fill="#f4efe4" text-anchor="middle">Library</text><text x="134.0" y="174" font-size="18.5" fill="#b9bdcb" text-anchor="middle">files and folders</text>
+    <rect x="270" y="102" width="196" height="96" rx="10" fill="#232838" stroke="#3d4459" stroke-width="1.5"/><text x="368.0" y="145" font-size="26" font-weight="600" fill="#f4efe4" text-anchor="middle">Compare</text><text x="368.0" y="174" font-size="18.5" fill="#b9bdcb" text-anchor="middle">text embeddings</text>
+    <rect x="504" y="102" width="196" height="96" rx="10" fill="#232838" stroke="#3d4459" stroke-width="1.5"/><text x="602.0" y="145" font-size="26" font-weight="600" fill="#f4efe4" text-anchor="middle">Group</text><text x="602.0" y="174" font-size="18.5" fill="#b9bdcb" text-anchor="middle">overlapping skills</text>
+    <rect x="738" y="102" width="196" height="96" rx="10" fill="#232838" stroke="#3d4459" stroke-width="1.5"/><text x="836.0" y="145" font-size="26" font-weight="600" fill="#f4efe4" text-anchor="middle">Merge</text><text x="836.0" y="174" font-size="18.5" fill="#b9bdcb" text-anchor="middle">LLM or rule-based</text>
+    <path d="M238 150H263" fill="none" stroke="#5fc3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M255 143l9 7-9 7" fill="none" stroke="#5fc3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M472 150H497" fill="none" stroke="#5fc3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M489 143l9 7-9 7" fill="none" stroke="#5fc3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M706 150H731" fill="none" stroke="#5fc3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M723 143l9 7-9 7" fill="none" stroke="#5fc3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="968" y="32" width="196" height="96" rx="10" fill="#1f2a33" stroke="#5fc3b8" stroke-width="1.5"/><text x="1066.0" y="75" font-size="26" font-weight="600" fill="#f4efe4" text-anchor="middle">One skill</text><text x="1066.0" y="104" font-size="18.5" fill="#b9bdcb" text-anchor="middle">per group</text>
+    <rect x="968" y="172" width="196" height="96" rx="10" fill="#1f2a33" stroke="#5fc3b8" stroke-width="1.5"/><text x="1066.0" y="215" font-size="26" font-weight="600" fill="#f4efe4" text-anchor="middle">Archive</text><text x="1066.0" y="244" font-size="18.5" fill="#b9bdcb" text-anchor="middle">dated originals</text>
+    <path d="M938 138H946Q951 138 951 133V85Q951 80 956 80H963" fill="none" stroke="#5fc3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M955 73l9 7-9 7" fill="none" stroke="#5fc3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M938 162H946Q951 162 951 167V215Q951 220 956 220H963" fill="none" stroke="#5fc3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M955 213l9 7-9 7" fill="none" stroke="#5fc3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

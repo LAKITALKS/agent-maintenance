@@ -22,10 +22,10 @@
 
   <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="64" y="128" font-size="58" font-weight="700" fill="#f4efe4" letter-spacing="-1">agent-maintenance</text>
-    <text x="66" y="172" font-size="23" fill="#b9bdcb">Find overlapping agent skills, merge them,</text>
-    <text x="66" y="202" font-size="23" fill="#b9bdcb">archive the originals. Never delete.</text>
-    <rect x="66" y="242" width="452" height="46" rx="6" fill="none" stroke="#d6a94f" stroke-width="1.5"/>
-    <text x="292" y="271" font-size="16" fill="#e6c27a" text-anchor="middle" letter-spacing="1">Completed project · 2026 · Lazaros Varvatis</text>
+    <text x="66" y="172" font-size="25" fill="#b9bdcb">Find overlapping agent skills, merge them,</text>
+    <text x="66" y="202" font-size="25" fill="#b9bdcb">archive the originals. Never delete.</text>
+    <rect x="66" y="242" width="500" height="50" rx="6" fill="none" stroke="#d6a94f" stroke-width="1.5"/>
+    <text x="316" y="274" font-size="20.5" fill="#e6c27a" text-anchor="middle" letter-spacing="0.5">Completed project · 2026 · Lazaros Varvatis</text>
   </g>
 
   <g>
