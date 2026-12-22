@@ -5,13 +5,23 @@ All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## Project closed - 2026-12-22
 
-### Deferred to v0.4.0
-- Legacy flat-library → Agent Skills folder-layout conversion
-  (`loadout --format skillmd` / `convert` command): migrating legacy flat
-  `.md` skill libraries into the Agent Skills folder layout with `SKILL.md`
-  files. Deferred from the v0.3 blueprint (Phase 4.2).
+The project is complete and no longer maintained. Version 0.3.0 is the final
+release.
+
+### Changed
+- README rewritten as a record of the project: what it does, the design
+  decisions behind it, and what later made it unnecessary.
+- `--version` now reports 0.3.0; it had stayed at 0.1.0.
+- Copyright and author name set to Lazaros Varvatis.
+
+### Removed
+- Local editor settings (`.claude/settings.local.json`) from the repository.
+
+### Not built
+- Conversion of flat skill libraries into the `SKILL.md` folder layout
+  (`loadout --format skillmd` / `convert`), once planned for v0.4.0.
 
 ## [0.3.0] - 2026-07-07
 

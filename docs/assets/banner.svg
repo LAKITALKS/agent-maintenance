@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-labelledby="t d">
+  <title id="t">agent-maintenance</title>
+  <desc id="d">Several overlapping skill cards are merged into one card, and the originals go into an archive box. Completed project, March to July 2026, by Lazaros Varvatis.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1e29"/><stop offset="1" stop-color="#11131a"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="0.77" cy="0.4" r="0.45">
+      <stop offset="0" stop-color="#5fc3b8" stop-opacity="0.20"/><stop offset="1" stop-color="#5fc3b8" stop-opacity="0"/>
+    </radialGradient>
+    <g id="card">
+      <rect width="96" height="122" rx="9"/>
+      <g fill="#11131a" opacity="0.38">
+        <rect x="13" y="16" width="46" height="8" rx="4"/><rect x="13" y="38" width="70" height="5" rx="2.5"/>
+        <rect x="13" y="52" width="62" height="5" rx="2.5"/><rect x="13" y="66" width="70" height="5" rx="2.5"/>
+        <rect x="13" y="80" width="40" height="5" rx="2.5"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="1200" height="340" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="340" rx="18" fill="url(#spot)"/>
+
+  <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="64" y="128" font-size="58" font-weight="700" fill="#f4efe4" letter-spacing="-1">agent-maintenance</text>
+    <text x="66" y="172" font-size="23" fill="#b9bdcb">Find overlapping agent skills, merge them,</text>
+    <text x="66" y="202" font-size="23" fill="#b9bdcb">archive the originals. Never delete.</text>
+    <rect x="66" y="242" width="452" height="46" rx="6" fill="none" stroke="#d6a94f" stroke-width="1.5"/>
+    <text x="292" y="271" font-size="16" fill="#e6c27a" text-anchor="middle" letter-spacing="1">Completed project · 2026 · Lazaros Varvatis</text>
+  </g>
+
+  <g>
+    <use href="#card" fill="#5d6479" transform="translate(690 96) rotate(-13)"/>
+    <use href="#card" fill="#7d859c" transform="translate(738 74) rotate(-3)"/>
+    <use href="#card" fill="#a3aabf" transform="translate(796 76) rotate(9)"/>
+  </g>
+  <g fill="none" stroke="#5fc3b8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M912 140h58"/><path d="M958 128l13 12-13 12"/>
+  </g>
+  <use href="#card" fill="#5fc3b8" transform="translate(1004 78)"/>
+  <g fill="none" stroke="#7d859c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M784 214v24" stroke-dasharray="3 7"/>
+    <rect x="730" y="250" width="108" height="16" rx="3"/><path d="M737 266v32h94v-32"/><path d="M771 279h26"/>
+  </g>
+</svg>

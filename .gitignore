@@ -23,3 +23,6 @@ htmlcov/
 
 # Archive folders created by forge
 .archive/
+
+# Local editor settings
+.claude/settings.local.json

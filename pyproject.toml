@@ -9,10 +9,10 @@ description = "CLI tool for maintaining and preparing local skill libraries for 
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
-authors = [{ name = "lazarosvarvatis", email = "lazarosvarvatis@users.noreply.github.com" }]
+authors = [{ name = "Lazaros Varvatis" }]
 keywords = ["cli", "agent", "skills", "developer-tools", "llm", "coding-agent"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 7 - Inactive",
     "Environment :: Console",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",

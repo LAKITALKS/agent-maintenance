@@ -1,58 +1,86 @@
-# agent-maintenance
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="agent-maintenance: find overlapping agent skills, merge them, archive the originals. Completed project, 2026, by Lazaros Varvatis." width="100%">
+</p>
 
-> A small, sharp CLI tool for maintaining local skill libraries used by coding agents.
+<p align="center">
+  <img src="https://img.shields.io/badge/status-completed-d6a94f" alt="Status: completed">
+  <img src="https://img.shields.io/badge/final_version-0.3.0-5fc3b8" alt="Final version: 0.3.0">
+  <img src="https://img.shields.io/badge/python-3.11_%7C_3.12-3776ab" alt="Python 3.11 and 3.12">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="License: MIT"></a>
+</p>
 
-Works alongside Claude Code, Cursor, Aider, or any agent-based setup —
-without locking you into a specific framework or IDE.
+> [!NOTE]
+> **This project is complete and no longer maintained.**
+> It was built between March and July 2026, when skill libraries for coding agents were still curated by hand. Today's agents load skills on demand and can rewrite them themselves, so the tool is no longer needed. It stays here as a record of that work. The code still runs and its tests pass.
 
----
+`agent-maintenance` is a local command-line tool for people who had collected too many skill files for their coding agents. It finds skills that overlap, merges each group into one, and moves the originals into a dated archive. Nothing is ever deleted.
 
-## The problem it solves
+Its companion project, [skill-refine](https://github.com/LAKITALKS/skill-refine), looks at the quality of a single skill. This one looks at the whole library.
 
-When you work with coding agents over time, your skill and rule files accumulate:
+## How it works
 
-- **Skill decay** — outdated instructions that no longer reflect how you work
-- **Redundancy** — three files that say the same thing about React hooks or API design
-- **Context poisoning** — loading 40 skills into every session, most of them irrelevant
-- **Library bloat** — a `skills/` folder that nobody wants to curate manually
+```mermaid
+flowchart LR
+    A["Skill library<br/>flat .md files and<br/>SKILL.md folders"] --> B["Compare<br/>text embeddings"]
+    B --> C["Group<br/>overlapping skills"]
+    C --> D["Merge<br/>Claude, Ollama or<br/>rule-based"]
+    D --> E["One skill<br/>per group"]
+    D --> F["Originals in<br/>.archive/YYYY-MM-DD/"]
+```
 
-`agent-maintenance` handles the curation for you.
+| Command | What it does |
+|---|---|
+| `forge status` | Shows the state of a library without changing it |
+| `forge scan` | Lists overlapping skills and merge groups |
+| `forge run` | Merges the groups and archives the originals (`--dry-run` for a preview) |
+| `loadout prepare` | Picks the most relevant skills for one task and writes them to `CONTEXT.md` |
 
----
+## A real result
 
-## Two modes
+The file [`react_component_lifecycle__merged_3_skills.md`](examples/skills/react_component_lifecycle__merged_3_skills.md) was produced by the tool in March 2026. Three React skills on lifecycle, `useEffect` patterns and hook debugging became one. The header records where it came from:
 
-### `forge` — Clean your skill library
+```yaml
+source_skills:
+- react_component_lifecycle
+- react_useeffect_patterns
+- react_hooks_debugging
+merged_by: agent-maintenance
+merge_method: llm
+```
 
-Scans a directory of skill/rule/Markdown files and finds overlap:
+## Design decisions
 
-- Detects similar and redundant skills via embedding-based semantic similarity
-- Groups merge candidates into clusters
-- Generates a compressed meta-skill per cluster (via Anthropic Claude, local Ollama, or structural fallback)
-- Moves original files to a dated archive — **originals are never deleted**
-- Enriches missing metadata
+**Refuse rather than guess.** Without an embedding model, the tool falls back to placeholder similarity scores that mean nothing. Since v0.3.0 it refuses to merge on that basis:
 
-### `loadout` — Prepare for a task
+<p align="center">
+  <img src="docs/assets/refused-merge.svg" alt="Terminal output: forge run stops with an error because placeholder embeddings are active, and explains how to install real ones." width="820">
+</p>
 
-Given a task description, assembles only the skills you actually need:
+**Archive, never delete.** Originals are moved to a dated folder. A skill that is a folder moves as a whole, with its scripts and reference files.
 
-- Scores and ranks skills against your task semantically
-- Selects the top-K most relevant ones
-- Outputs a single `CONTEXT.md` or copies files to a `loadout/` directory
+**Work without an API key.** Merging uses Claude if a key is set, a local Ollama model if one is running, and a rule-based merge otherwise.
 
-**When this is useful — and when it isn't.** `loadout` is aimed at raw-API,
-custom-agent, and non-native workflows where *you* control which context goes
-into the prompt and there is no built-in skill selection. It is a static,
-semantic, top-K prefilter — nothing more. If you already use a standard-compliant
-agent (e.g. Claude Code) that does **progressive skill loading** on its own,
-`loadout` is not meant to replace that mechanism; the agent's native selection is
-generally the better path there.
+## What time overtook
 
----
+- **Choosing skills for a task.** `loadout` picked skills before a session started. Agents such as Claude Code now do this themselves, during the session.
+- **Merging skills into one text.** Skills grew from single text files into folders with scripts and references. A merge that writes one Markdown file cannot carry those over.
+- **Similarity as the signal.** Two skills can read alike and still be separate on purpose. Deciding that takes judgement, not a similarity score.
 
-## Installation
+## Timeline
 
-`agent-maintenance` is not yet on PyPI. Install directly from the repository:
+| Date | Version | Milestone |
+|---|---|---|
+| 28 March 2026 | 0.1.0 | Scan, merge, archive and task loadouts |
+| 30 March 2026 | 0.2.0 | Local models through Ollama, better rule-based merge, `forge status` |
+| 7 July 2026 | 0.3.0 | Folder skills (`SKILL.md`), refusal of unsafe merges |
+| December 2026 | – | Project closed |
+
+## Reference
+
+<details>
+<summary><b>Installation</b></summary>
+
+`agent-maintenance` was never published on PyPI. Install it from the repository:
 
 ```bash
 git clone https://github.com/LAKITALKS/agent-maintenance
@@ -84,9 +112,10 @@ Run the test suite with `pytest` once the `[dev]` extra is installed.
 > output as stub-based), but a destructive `forge run` is **refused** unless you
 > pass `--allow-unsafe-stub-merge` (intended for tests/demos only).
 
----
+</details>
 
-## Quickstart
+<details>
+<summary><b>Quickstart</b></summary>
 
 ```bash
 # Health overview — read-only snapshot of your library
@@ -108,46 +137,10 @@ agent-maintenance loadout prepare \
   --top-k 5
 ```
 
----
+</details>
 
-## Demo: the React hooks merge
-
-The `examples/skills/` directory ships with three intentionally similar React skills:
-
-| File | Focus |
-|---|---|
-| `react_useeffect_patterns.md` | Correct patterns, deps, cleanup |
-| `react_hooks_debugging.md` | Stale closures, infinite loops, diagnosis |
-| `react_component_lifecycle.md` | Mount/update/unmount timing, async safety |
-
-Run the demo:
-
-```bash
-# Step 1 — see the cluster
-agent-maintenance forge scan --skills-dir examples/skills
-
-# Step 2 — preview the merge
-agent-maintenance forge run --skills-dir examples/skills --dry-run
-
-# Step 3 — run it (set key first for LLM-compressed output)
-export ANTHROPIC_API_KEY="sk-ant-..."
-agent-maintenance forge run \
-  --skills-dir examples/skills \
-  --archive-dir .archive
-```
-
-**What you get:**
-
-- A new `useeffect_merged.md` in your skills directory — named after the most specific shared tag
-- Three originals moved to `.archive/YYYY-MM-DD/`
-- YAML frontmatter with `source_skills`, `merged_by`, `merge_method`
-
-Without a key or the `[llm]` extra the tool still works — it produces a structural
-merge and notes `merge_method: structural` in the frontmatter.
-
----
-
-## Skill file format
+<details>
+<summary><b>Skill file format</b></summary>
 
 Two on-disk layouts are supported and can be mixed freely in one directory:
 
@@ -190,9 +183,10 @@ picked up. Hidden folders (including `.archive/`) and more deeply nested
 Skills without frontmatter are accepted — name defaults to the filename (or folder)
 stem, description is inferred from the first heading.
 
----
+</details>
 
-## Configuration file
+<details>
+<summary><b>Configuration file</b></summary>
 
 Create `agent-maintenance.toml` in your project root to set defaults:
 
@@ -213,9 +207,10 @@ similarity_threshold = 0.75
 
 CLI flags always override the config file.
 
----
+</details>
 
-## LLM providers
+<details>
+<summary><b>LLM providers</b></summary>
 
 `forge run` resolves the best available LLM in this order:
 
@@ -252,9 +247,10 @@ export OLLAMA_MODEL="mistral"
 
 The model can also be set via `llm_model` in `agent-maintenance.toml`.
 
----
+</details>
 
-## Safety guarantees
+<details>
+<summary><b>Safety guarantees</b></summary>
 
 | Guarantee | How |
 |---|---|
@@ -265,9 +261,10 @@ The model can also be set via `llm_model` in `agent-maintenance.toml`.
 | Fallback on missing provider | Stub providers keep the tool functional without any API key |
 | No key leakage | API keys are never logged, printed, or included in exceptions |
 
----
+</details>
 
-## Project layout
+<details>
+<summary><b>Project layout and tests</b></summary>
 
 ```
 src/agent_maintenance/
@@ -278,45 +275,12 @@ src/agent_maintenance/
 └── providers/    # Pluggable: EmbeddingProvider, LLMProvider (Anthropic, Ollama, stub) + factory
 ```
 
----
+The test suite has 141 tests. It ran on Python 3.11 and 3.12 in GitHub Actions, together with `ruff`.
 
-## What's not in v0.3
+</details>
 
-The following are intentionally out of scope:
+## Author
 
-- **Usage-frequency tracking** — no telemetry, no automatic scoring based on how often a skill is used
-- **Historical success scoring** — skills are ranked by semantic similarity, not by past performance data
-- **Adaptive ranking over time** — loadout selection is stateless; it does not learn from previous sessions
-- **Additional LLM providers** — Anthropic and Ollama are supported; OpenAI is not
-- **IDE integration** — no VS Code extension, no Claude Code hooks, no Cursor plugin
-- **Cloud sync** — everything runs locally on your filesystem
+Designed and built by **Lazaros Varvatis** ([@LAKITALKS](https://github.com/LAKITALKS)).
 
----
-
-## Quality
-
-- **120 tests** across all core modules
-- **CI** via GitHub Actions (Python 3.11 + 3.12, `pytest` + `ruff`)
-- **Linter-clean** — passes `ruff` with no warnings
-
----
-
-## Roadmap
-
-- [x] Semantic similarity via sentence-transformers
-- [x] LLM-assisted merge via Anthropic Claude
-- [x] `forge run` with dry-run mode
-- [x] Config file (`agent-maintenance.toml`)
-- [x] Ollama provider (local inference, auto-detected)
-- [x] `forge status` — read-only library health overview
-- [x] Improved structural merge with section synthesis
-- [x] Folder-format skills (`skills/<name>/SKILL.md`) with whole-folder archiving
-- [x] Refuse destructive `forge run` under stub embeddings
-- [ ] `loadout prepare` with LLM-ranked selection
-- [ ] Plugin system for custom providers
-
----
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+Released under the [MIT License](LICENSE). © 2026 Lazaros Varvatis
