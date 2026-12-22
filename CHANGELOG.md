@@ -15,6 +15,7 @@ release.
   decisions behind it, and what later made it unnecessary.
 - `--version` now reports 0.3.0; it had stayed at 0.1.0.
 - Copyright and author name set to Lazaros Varvatis.
+- README notes that development was AI-assisted, under the author's direction.
 
 ### Removed
 - Local editor settings (`.claude/settings.local.json`) from the repository.
